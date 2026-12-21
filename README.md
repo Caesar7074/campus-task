@@ -223,6 +223,37 @@ All 8 API tests, the real MongoDB integration test, the browser smoke test and p
 - The sample data is optional and intended for demonstration only.
 - The repository is intended for public source-code submission, not public hosting of an unauthenticated database-backed service.
 
-## Code0 usage experience
+## Code0 Usage Experience
 
-**Status: to be completed after actual use of the Code0 VS Code extension.** The initial source was prepared with AI assistance outside Code0. The assignment specifically requires real Code0 usage, so do not present the suggested activities as completed until you personally run them. See [docs/CODE0-WORKSHEET.md](docs/CODE0-WORKSHEET.md) for setup, four development prompts, independent verification and a log table to complete.
+The CodeZero (Code0) VS Code extension was used during the review, testing and improvement of CampusTask, with OpenRouter as the AI provider. Its recommendations were reviewed before accepting changes.
+
+### Activity 1: Application Architecture Review
+
+- **How Code0 helped:** Analyzed the React frontend, Express API, Mongoose repository, database model and assignment creation workflow. It suggested centralizing validation rules using Joi to improve maintainability.
+- **Independent verification:** Compared the architecture with the existing project structure and executed the automated API tests.
+- **Outcome:** Improved understanding of the application architecture. The existing validation structure was retained to avoid unnecessary dependencies.
+
+### Activity 2: Input Validation and Regression Testing
+
+- **How Code0 helped:** Reviewed the validation logic and identified additional test cases. Initially, it suggested rejecting past due dates.
+- **Independent verification:** Reviewed the proposed restriction and identified that past due dates are necessary for the overdue assignment feature. The restriction was rejected, and the proposed changes were corrected.
+- **Outcome:** Added regression tests for notes exceeding 500 characters and acceptance of valid past due dates. All 10 API tests passed after this activity.
+
+### Activity 3: Database Error Handling
+
+- **How Code0 helped:** Improved the Express error-handling middleware to handle MongoNetworkTimeoutError with a 503 Service Unavailable response. It also added a regression test.
+- **Independent verification:** Reviewed the changes, independently executed the automated API tests and ran the MongoDB integration test.
+- **Outcome:** Database timeout errors now return a generic error message without exposing internal error details. All 11 API tests and the MongoDB integration test passed.
+
+### Overall Experience
+
+Code0 helped with understanding the codebase, identifying validation edge cases, improving error handling and generating regression tests. Its suggestions were not accepted blindly; they were evaluated against application requirements and verified through testing.
+
+### Final Testing Results
+
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Automated API Tests | 11 | 0 |
+| MongoDB Integration Test | 1 | 0 |
+
+The frontend was previously built and tested in a separate development environment. Windows Application Control blocked the native Rollup dependency on my local machine, so the compiled React frontend was served through Express on port 5000. The application was successfully launched and assignment creation was verified locally.

@@ -9,7 +9,7 @@ export function errorHandler(error, req, res, next) {
   if (error.name === 'ValidationError') {
     return res.status(400).json({ message: 'Assignment validation failed.' });
   }
-  if (['MongoServerSelectionError', 'MongooseServerSelectionError', 'MongoNotConnectedError', 'MongoNetworkError'].includes(error.name)) {
+  if (['MongoServerSelectionError', 'MongooseServerSelectionError', 'MongoNotConnectedError', 'MongoNetworkError', 'MongoNetworkTimeoutError'].includes(error.name)) {
     return res.status(503).json({ message: 'Database unavailable. Please try again.' });
   }
   if (Number.isInteger(error.status) && error.status >= 400 && error.status < 500) {
